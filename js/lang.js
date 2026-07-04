@@ -41,7 +41,8 @@ eu = {
     "moldaketa": "Moldaketa",
     "compositoras": "Emakume konpositoreak",
     "dossier": "Programaren dosierra",
-    "laguntza": "Obra berriak sortzeko laguntza:"
+    "laguntza": "Hauen laguntzarekin:",
+    "laguntza_obrak": "Obra berriak sortzeko laguntza:"
 }
 
 es = {
@@ -87,7 +88,8 @@ es = {
     "moldaketa": "Arreglo",
     "compositoras": "Mujeres compositoras",
     "dossier": "Dosier del programa",
-    "laguntza": "Financiación para la creación de nuevas obras:"
+    "laguntza_obrak": "Financiación para la creación de nuevas obras:",
+    "laguntza": "Con financiación de:"
 }
 
 strings = {

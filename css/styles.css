@@ -410,6 +410,19 @@ footer {
 }
 */
 
+.laguntzaileak-flex {
+    display: flex;
+    padding: 16px;
+    gap: 40px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.laguntzaileak-flex img {
+    width: 160px;
+}
+
 #hurrengoaFloat {
     position: fixed;
     bottom: 0px;

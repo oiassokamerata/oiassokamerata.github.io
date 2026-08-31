@@ -244,5 +244,20 @@
         "esteka_eu": "https://festivalgregoriosolabarrieta.com/",
         "esteka_es": "https://festivalgregoriosolabarrieta.com/",
         "esteka_mota": "sarrerak"
+    },
+    {
+        "izena_eu": "Valentín Larrea Iturbe - 150. urteurrena. Ahanzturatik itzulia.",
+        "izena_es": "Valentín Larrea Iturbe - 150 aniversario. Regresando del olvido.",
+        "programa": "larrea",
+        "data_array": [2026, 8, 3, 19, 30],
+        "data_eu": "Irailak 3",
+        "asteko_eguna_eu": "osteguna",
+        "data_es": "3 de septiembre",
+        "asteko_eguna_es": "jueves",
+        "herria": "Iruña/Pamplona",
+        "aretoa": "Civivox Pompelo",
+        "esteka_eu": "https://www.pamplonaescultura.es/eu/eventos/kontzertu-omenaldia-ahanzturatik-itzulia-valentin-larrea-iturbe-150-urteurrena/",
+        "esteka_es": "https://www.pamplonaescultura.es/eventos/concierto-homenaje-regresando-del-olvido-valentin-larrea-iturbe-150-aniversario/",
+        "esteka_mota": "sarrerak"
     }
 ]

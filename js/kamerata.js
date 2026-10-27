@@ -194,6 +194,9 @@ function bilatuEmanaldiak() {
 							case 'sarrerak':
 								var botoiEdukia = '<i class="fa fa-shopping-cart"></i> <span class="lang" key="sarrerak">'
 								break
+                            case 'albistea':
+                                var botoiEdukia = '<i class="fa fa-newspaper-o"></i> <span class="lang" key="albistea">'
+                                break
 						}
 						let estekaBotoia = $(
 							'<a href=' + emanaldia['esteka_' + currentLang] + ' target="_blank" class="w3-button w3-border w3-padding w3-round-xxlarge agenda-button">' + botoiEdukia + '</a>'

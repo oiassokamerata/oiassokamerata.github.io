@@ -259,5 +259,32 @@
         "esteka_eu": "https://www.pamplonaescultura.es/eu/eventos/kontzertu-omenaldia-ahanzturatik-itzulia-valentin-larrea-iturbe-150-urteurrena/",
         "esteka_es": "https://www.pamplonaescultura.es/eventos/concierto-homenaje-regresando-del-olvido-valentin-larrea-iturbe-150-aniversario/",
         "esteka_mota": "sarrerak"
+    },
+    {
+        "izena_eu":"Bizitzaren harian",
+        "izena_es": "Bizitzaren harian",
+        "programa": "bizitza",
+        "data_array": [2026, 10, 1, 12, 30],
+        "data_eu": "Azaroak 1",
+        "asteko_eguna_eu": "igandea",
+        "data_es": "1 de noviembre",
+        "asteko_eguna_es": "domingo",
+        "herria": "Getaria (Gipuzkoa)",
+        "aretoa": "Salbatore eliza"
+    },
+    {
+        "izena_eu":"Valentín Larrea Iturbe - 150. urteurrena. Ahanzturatik itzulia.",
+        "izena_es": "Valentín Larrea Iturbe - 150 aniversario. Regresando del olvido.",
+        "programa": "larrea",
+        "data_array": [2026, 10, 15, 18, 30],
+        "data_eu": "Azaroak 15",
+        "asteko_eguna_eu": "igandea",
+        "data_es": "15 de noviembre",
+        "asteko_eguna_es": "domingo",
+        "herria": "Ordizia",
+        "aretoa": "Parrokia",
+        "esteka_eu": "https://www.ordizia.eus/kultura-albisteak/8975-barroko-aire-musika-zikloaren-xli-edizioak-bost-emanaldi-ekarriko-ditu-azaroan",
+        "esteka_es": "https://www.ordizia.eus/es/noticias-cultura/8976-la-xli-edicion-del-ciclo-musical-barroko-aire-ofrecera-cinco-conciertos-en-noviembre",
+        "esteka_mota":"albistea"
     }
 ]

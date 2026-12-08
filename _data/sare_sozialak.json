@@ -1,0 +1,20 @@
+[
+  {
+    "izena": "Facebook",
+    "heldulekua": "@OiassoKamerata",
+    "ikonoa": "fa-facebook",
+    "url": "https://www.facebook.com/OiassoKamerata/"
+  },
+  {
+    "izena": "Instagram",
+    "heldulekua": "@oiassokamerata",
+    "ikonoa": "fa-instagram",
+    "url": "https://www.instagram.com/oiassokamerata/"
+  },
+  {
+    "izena": "YouTube",
+    "heldulekua": "@oiassokamerata",
+    "ikonoa": "fa-youtube-play",
+    "url": "https://www.youtube.com/@oiassokamerata"
+  }
+]

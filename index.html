@@ -1,6 +1,8 @@
+---
+---
 <!DOCTYPE html>
 <!-- oinarria: https://www.w3schools.com/w3css/tryw3css_templates_band.htm -->
-<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<html lang="eu"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <title>Oiasso Kamerata</title>
 <link rel="icon" type="image/x-icon" href="./img/favicon.jpg">
 
@@ -10,6 +12,7 @@
 <link rel="stylesheet" href="./css/font-awesome.min.css">
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
 <script src="./js/lang.js"></script>
+<script src="./js/navigation.js" defer></script>
 <script src="./js/kamerata.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,31 +33,7 @@
 </head>
 <body>
 
-<!-- Navbar -->
-<div class="w3-top">
-  <div id="topBar" class="w3-bar" style="height:84px"> <!-- </div> class="w3-bar w3-white w3-card" style="height:84px;"> -->
-    <a id="navButton" class="w3-bar-item barLink w3-padding-large hide-topbar-large w3-right header-text" href="javascript:void(0)" onclick="myFunction()" title="Toggle Navigation Menu"><i class="fa fa-bars"></i></a>
-    <a href="#" class="w3-bar-item barLink w3-padding-large"><img src="./img/logo.png" style="height:60px">
-    <a href="#gu" class="w3-bar-item barLink header-text hide-topbar-small lang" key="gu">
-    <a href="#musika" class="w3-bar-item barLink header-text hide-topbar-small lang" key="musika">
-    <a href="#kontaktua" class="w3-bar-item barLink header-text hide-topbar-small lang" key="kontaktua">
-	  <a href="#agenda" id="agendaTopbar" class="w3-bar-item barLink header-text hide-topbar-small lang" key="agenda">
-	  <a class="w3-bar-item barLink header-text w3-right hide-topbar-small langButton" onclick="setLang('es')" key="es"><b>Castellano</b></a>
-    <a class="w3-bar-item barLink header-text w3-right hide-topbar-small langButton" onclick="setLang('eu')" key="eu"><b>Euskara</b></a>
-	  <div class="vl w3-right hide-topbar-small"></div>
-  </div>
-</div>
-
-<!-- Navbar on small screens -->
-<div id="navMenu" class="w3-bar-block w3-white w3-hide hide-topbar-large w3-top w3-card animate-top-gentle" style="margin-top:84px">
-  <a href="#gu" class="w3-bar-item w3-button w3-padding-large lang" key="gu"></a>
-  <a href="#musika" class="w3-bar-item w3-button w3-padding-large lang" key="musika"></a>
-  <a href="#kontaktua" class="w3-bar-item w3-button w3-padding-large lang" key="kontaktua"></a>
-  <a href="#agenda" id="agendaNavmenu" class="w3-bar-item w3-button w3-padding-large lang" key="agenda"></a>
-  <div class="hl"></div>
-  <a class="w3-bar-item w3-button w3-padding-large langButton" onclick="setLang('eu')" key="eu"><b>Euskara</b></a>
-  <a class="w3-bar-item w3-button w3-padding-large langButton" onclick="setLang('es')" key="es"><b>Castellano</b></a>
-</div>
+{% include goiburua.html homepage=true %}
 
 <!--
 <img class="w3-black" src="./img/logo_txuria.svg" style="position: absolute; height: 600px; margin-left: -150px;">
@@ -278,7 +257,9 @@
       </div>
       
       <div id="programa_gehi_div" class="w3-center" style="margin-top: 32px">
-        <a id="programa_gehi" target="_blank" class="w3-button w3-white w3-padding w3-round-xxlarge"><i class="fa fa-chevron-down"></i>&emsp;<span class="lang" key="erakutsi_gehiago"></a>
+        <button id="programa_gehi" type="button" class="w3-button w3-white w3-padding w3-round-xxlarge">
+          <span class="lang" key="programa_guztiak">Erakutsi programa guztiak</span><i class="fa fa-chevron-down w3-margin-left w3-small" aria-hidden="true"></i>
+        </button>
       </div>
       
     </div>
@@ -288,37 +269,35 @@
   <!-- Programen modala -->
   <div id="programaModal" class="w3-modal" style="display:none">
   </div>
-  
-  <!-- Kontaktua atala -->
-  <a class="anchor" id="kontaktua"></a>
-  <div class="w3-container w3-content w3-padding-64 w3-white" style="max-width:800px">
-    <h2 class="w3-wide w3-center lang" key="kontaktua"></h2>
-	<h4 class="w3-opacity w3-center">Management</h4>
-    <p class="w3-opacity w3-center"><i></i></p>
-    <div style="margin:auto; width:fit-content;" class="w3-large">
-        <table>
-		  <tr>
-			<td><i class="fa fa-user"></i></td>
-			<td>
-				Yolanda Sánchez Domínguez,<br>agente artístico
-			</td>
-		  </tr>
-          <tr>
-            <td><i class="fa fa-envelope"></i></td>
-            <td>
-                <a href="mailto:management.pianocase@gmail.com">management.pianocase@gmail.com
-            </td>
-          </tr>
-          <tr>
-            <td><i class="fa fa-phone"></i></td>
-            <td>
-				<a href="tel:+34 657569849">+34 657569849</a>
-			</td>
-          </tr>
-        </table>
+
+  <!-- Hedabideak -->
+  <a class="anchor" id="hedabideak"></a>
+  <section class="w3-container w3-content w3-padding-64 w3-white" style="max-width:800px" aria-labelledby="hedabideak-titulua">
+    <h2 id="hedabideak-titulua" class="w3-wide w3-center lang" key="hedabideetan">HEDABIDEETAN</h2>
+    <ul class="hedabideak-grid w3-padding-top-32" role="list">
+      {% assign hedabideak = site.data.hedabideak | sort: "date" | reverse %}
+      {% for agerpena in hedabideak limit: 4 %}
+      <li>
+        <a class="hedabideak-card big-hover w3-white w3-card w3-hover-shadow" href="{{ agerpena.url | escape }}" target="_blank" rel="noopener">
+          <strong class="tituloProg"{% if agerpena.lang and agerpena.lang != "" %} lang="{{ agerpena.lang | escape }}"{% endif %}>{{ agerpena.headline | escape }}</strong>
+          <span class="hedabideak-card-footer w3-text-dark-grey">
+            <span class="w3-small">
+              <span{% if agerpena.outlet_lang and agerpena.outlet_lang != "" %} lang="{{ agerpena.outlet_lang | escape }}"{% endif %}>{{ agerpena.outlet | escape }}</span>
+              · <time datetime="{{ agerpena.date }}" data-localized-date>{{ agerpena.date | date: "%Y/%m/%d" }}</time>
+            </span>
+            <i class="fa fa-external-link" aria-hidden="true"></i>
+          </span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    <div class="w3-center w3-padding-top-32">
+      <a class="w3-button w3-black w3-padding w3-round-xxlarge" href="{{ '/hedabideak/' | relative_url }}">
+        <span class="lang" key="agerpen_guztiak">Ikusi agerpen guztiak</span><i class="fa fa-chevron-right w3-margin-left w3-small" aria-hidden="true"></i>
+      </a>
     </div>
-  </div>
-  
+  </section>
+
   <!-- Agenda atala -->
   <a class="anchor" id="agenda"></a>
   <div id="agendaDiv" class="w3-black">
@@ -330,22 +309,45 @@
       </div>
   </div>
 
-<div class="w3-container w3-padding-64 w3-center w3-xxxlarge w3-light-grey">
+  <!-- Kontaktua atala -->
+  <a class="anchor" id="kontaktua"></a>
+  <section class="w3-container w3-content w3-padding-64 w3-white" style="max-width:800px" aria-labelledby="kontaktua-titulua">
+    <h2 id="kontaktua-titulua" class="w3-wide w3-center lang" key="kontaktua">KONTAKTUA</h2>
+    <div class="kontaktua-zutabeak w3-large w3-padding-top-32">
+      <div class="kontaktua-management">
+        <h4 class="w3-opacity" lang="en">Management</h4>
+        <p class="w3-opacity w3-center"><i></i></p>
+        <table role="presentation">
+          <tr>
+            <td><i class="fa fa-user" aria-hidden="true"></i></td>
+            <td>Yolanda Sánchez Domínguez,<br><span lang="es">agente artístico</span></td>
+          </tr>
+          <tr>
+            <td><i class="fa fa-envelope" aria-hidden="true"></i></td>
+            <td><a href="mailto:management.pianocase@gmail.com">management.pianocase@gmail.com</a></td>
+          </tr>
+          <tr>
+            <td><i class="fa fa-phone" aria-hidden="true"></i></td>
+            <td><a href="tel:+34657569849">+34 657569849</a></td>
+          </tr>
+        </table>
+      </div>
+      <div>
+        <table role="presentation">
+          <tbody class="kontaktua-sareak">
+            {% for sarea in site.data.sare_sozialak %}
+            <tr>
+              <td><i class="fa {{ sarea.ikonoa | escape }}" aria-hidden="true"></i></td>
+              <td><strong>{{ sarea.izena | escape }}</strong><br><a href="{{ sarea.url | escape }}" target="_blank" rel="noopener" aria-label="{{ sarea.izena | escape }} {{ sarea.heldulekua | escape }}">{{ sarea.heldulekua | escape }}</a></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
 
-  <a href="https://www.facebook.com/OiassoKamerata/" target="_blank" id="fbLink">
-    <i class="fa fa-facebook"></i>
-    <h5>Facebook</h5>
-  </a>
-  <a href="https://www.instagram.com/oiassokamerata/" target="_blank" id="igLink">
-    <i class="fa fa-instagram"></i>
-    <h5>Instagram</h5>
-  </a>
-  <a href="https://www.youtube.com/channel/UCZ3Fcx-EXwQ7FeCtStuh6Mg/" target="_blank" id="ytLink">
-    <i class="fa fa-youtube-play"></i>
-    <h5>YouTube</h5>
-  </a>
-</div>
-
+<hr class="hl laguntzaileak-divider">
 <div class="w3-container w3-padding-32 w3-center w3-white">
 
   <span class="lang" key="laguntza"></span>
@@ -368,6 +370,8 @@
     </a>
   </div>
 </div>
+
+{% include orri-oina.html %}
 
 <!-- Hurrengo emanaldia -->
 <div id="hurrengoaFloat" class="w3-light-grey w3-padding-large green-shadow-up">

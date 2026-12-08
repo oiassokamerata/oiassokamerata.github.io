@@ -1,0 +1,14 @@
+<footer class="w3-light-grey">
+  <div class="w3-container w3-content" style="max-width:800px">
+    <div class="orri-oina-edukia">
+      <div class="orri-oina-logoa" aria-hidden="true"></div>
+      <div class="orri-oina-sareak">
+        {% for sarea in site.data.sare_sozialak %}
+        <a href="{{ sarea.url | escape }}" target="_blank" rel="noopener" aria-label="{{ sarea.izena | escape }}">
+          <i class="fa {{ sarea.ikonoa | escape }}" aria-hidden="true"></i>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</footer>

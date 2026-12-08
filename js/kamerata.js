@@ -1,3 +1,5 @@
+document.addEventListener('hizkuntza-aldatu', bilatuEmanaldiak)
+
 $(document).ready(function() {
     document.documentElement.style.setProperty('--scrollbar-width', (window.innerWidth - document.documentElement.clientWidth) + "px")
     
@@ -58,28 +60,8 @@ $(document).ready(function() {
         observerOptions
     )
 
-    observer.observe(contentBorder)  
-
-    setLang('eu')
+    observer.observe(contentBorder)
 })
-
-// Used to toggle the menu on small screens when clicking on the menu button
-function myFunction() {
-  var menu = document.getElementById("navMenu");
-  var but = document.getElementById("navButton");
-  var dontCloseYet = true
-  if (menu.className.indexOf("w3-show") == -1) {
-    menu.className += " w3-show";
-    var clickFunction = function (event) {
-        if (!dontCloseYet) {
-            menu.className = menu.className.replace(" w3-show", "");
-            window.removeEventListener('click',clickFunction);
-        }
-        dontCloseYet = false
-    }
-    window.addEventListener('click', clickFunction);
-  }
-}
 
 function ezarriHizkuntza(lang) {
     currentLang = lang
@@ -99,34 +81,6 @@ function ezarriHizkuntza(lang) {
         }
     })
 
-}
-
-function setLang(lang) {
-
-    currentLang = lang
-
-    bilatuEmanaldiak()
-
-    let elements = document.querySelectorAll(".lang")
-    elements.forEach(element => {
-        let key = element.getAttribute("key")
-        element.innerHTML = strings[lang][key]
-    })
-
-    document.querySelectorAll(".langButton").forEach(function(button) {
-        if (button.getAttribute('key') == lang) {
-            button.style.display = 'none'
-        } else {
-            button.style.display = ''
-        }
-    })
-}
-
-function setLangElem(elem, lang) {
-    elem.querySelectorAll(".lang").forEach(subElem => {
-        let key = subElem.getAttribute("key")
-        subElem.innerHTML = strings[lang][key]
-    })
 }
 
 function erakutsiModala(izena) {
@@ -156,7 +110,8 @@ function bilatuEmanaldiak() {
         async: false,
         success: function(emanaldiak) {
             for (let emanaldia of emanaldiak) {
-                let data = new Date(...emanaldia['data_array'])
+                const { data: eguna, ordua } = emanaldia
+                const data = new Date(`${eguna}T${ordua}`)
                 if (data > dataOrain) {
                     document.getElementById('emanaldiak').style.display = 'block'
                     document.getElementById('emanaldiak-laster').style.display = 'none'
@@ -169,7 +124,6 @@ function bilatuEmanaldiak() {
                         atributuak = ' onclick="erakutsiModala(\'' + emanaldia['programa'] + '\')" style="cursor:pointer;"'
                         ikonoa = '&ensp;<i class="fa fa-chevron-circle-right"></i>'
                     }
-                    let orduaNormal = data.toLocaleTimeString('es-ES', {hour: '2-digit', minute:'2-digit'})
                     let dataString = getDateString(data, currentLang)
                     let emanaldiDiv = $(
                         '<div>'+
@@ -180,7 +134,7 @@ function bilatuEmanaldiak() {
                                 '</div>' +
                                 '<div>' +
                                     '<i class="fa fa-clock-o fa-fw" style="padding-right:10px;"></i>' +
-                                    orduaNormal +
+                                    ordua +
                                 '</div>' +
                                 '<div>' +
                                     '<i class="fa fa-map-marker fa-fw" style="padding-right:10px;"></i>' +
@@ -211,12 +165,12 @@ function bilatuEmanaldiak() {
                     let em_config = {
                         name: emanaldia['izena_' + currentLang],
                         description: "Oiasso Kamerataren kontzertua / Concierto de la Oiasso Kamerata",
-                        startDate: data.toISOString().split('T')[0],
-                        startTime: orduaNormal,
+                        startDate: eguna,
+                        startTime: ordua,
                         endTime: bukaeraOrdua,
                         location: emanaldia['aretoa'] + ', ' + emanaldia['herria'],
                         options: ["Google", "Apple", "Outlook.com" ,"iCal"],
-                        timeZone: "Europe/Berlin",
+                        timeZone: "Europe/Madrid",
                         trigger: "click",
                     };
                     let gehituFunc = function (config, botoia) {

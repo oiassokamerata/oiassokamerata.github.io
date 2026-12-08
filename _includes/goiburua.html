@@ -1,0 +1,31 @@
+{% assign nav_prefix = '' %}
+{% assign logo_url = '#' %}
+{% unless include.homepage %}
+  {% assign nav_prefix = '/' | relative_url %}
+  {% assign logo_url = nav_prefix %}
+{% endunless %}
+{% assign atalak = 'musika,hedabideetan,agenda,kontaktua' | split: ',' %}
+
+<header class="w3-top">
+  <nav id="topBar" class="w3-bar{% unless include.homepage %} w3-white w3-card{% endunless %}" style="height:84px">
+    <button id="navButton" type="button" class="w3-bar-item barLink hide-topbar-large w3-right header-text" aria-label="Menua" aria-controls="navMenu" aria-expanded="false"><i class="fa fa-bars" aria-hidden="true"></i></button>
+    <a href="{{ logo_url }}" class="w3-bar-item barLink w3-padding-large"><img src="{{ '/img/logo.png' | relative_url }}" alt="Oiasso Kamerata" style="height:60px"></a>
+    {% for atala in atalak %}
+    <a href="{{ nav_prefix }}#{{ atala | replace_first: 'hedabideetan', 'hedabideak' }}"
+       class="w3-bar-item barLink header-text hide-topbar-small lang" key="{{ atala }}">{{ atala | upcase }}</a>
+    {% endfor %}
+    <button type="button" class="w3-bar-item barLink header-text w3-right hide-topbar-small langButton" key="es" lang="es"><b>Castellano</b></button>
+    <button type="button" class="w3-bar-item barLink header-text w3-right hide-topbar-small langButton" key="eu" lang="eu" style="display:none"><b>Euskara</b></button>
+    <div class="vl w3-right hide-topbar-small"></div>
+  </nav>
+</header>
+
+<nav id="navMenu" class="w3-bar-block w3-white w3-hide hide-topbar-large w3-top w3-card animate-top-gentle" style="margin-top:84px">
+  {% for atala in atalak %}
+  <a href="{{ nav_prefix }}#{{ atala | replace_first: 'hedabideetan', 'hedabideak' }}"
+     class="w3-bar-item w3-button w3-padding-large lang" key="{{ atala }}">{{ atala | upcase }}</a>
+  {% endfor %}
+  <div class="hl"></div>
+  <button type="button" class="w3-bar-item w3-button w3-padding-large langButton" key="eu" lang="eu" style="display:none"><b>Euskara</b></button>
+  <button type="button" class="w3-bar-item w3-button w3-padding-large langButton" key="es" lang="es"><b>Castellano</b></button>
+</nav>

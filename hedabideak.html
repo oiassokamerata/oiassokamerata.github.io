@@ -1,0 +1,45 @@
+---
+permalink: /hedabideak/
+---
+<!DOCTYPE html>
+<html lang="eu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title class="lang" key="hedabideak_izenburua">Hedabideetako agerpenak | Oiasso Kamerata</title>
+  <link rel="icon" href="{{ '/img/favicon.jpg' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/css/w3.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/css/styles.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/css/font-awesome.min.css' | relative_url }}">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap">
+  <script src="{{ '/js/lang.js' | relative_url }}" defer></script>
+  <script src="{{ '/js/navigation.js' | relative_url }}" defer></script>
+</head>
+<body class="hedabideak-orria">
+  {% include goiburua.html %}
+  <main class="w3-container w3-content w3-padding-64" style="max-width:800px;margin-top:84px">
+    <h2 class="w3-wide w3-center lang" key="hedabideetako_agerpenak">HEDABIDEETAKO AGERPENAK</h2>
+
+    {% assign agerpenak = site.data.hedabideak | sort: "date" | reverse %}
+    {% assign urteak = agerpenak | group_by_exp: "agerpena", "agerpena.date | date: '%Y'" %}
+    {% for urtea in urteak %}
+    <h2 class="w3-xlarge w3-border-bottom w3-padding-16">{{ urtea.name }}</h2>
+    <ul class="w3-ul" role="list">
+      {% for agerpena in urtea.items %}
+      <li>
+        <a class="hedabideak-archive-link" href="{{ agerpena.url | escape }}" target="_blank" rel="noopener">
+          <strong{% if agerpena.lang and agerpena.lang != "" %} lang="{{ agerpena.lang | escape }}"{% endif %}>{{ agerpena.headline | escape }}</strong>
+          <i class="fa fa-external-link w3-small" aria-hidden="true"></i>
+        </a>
+        <div class="w3-small w3-text-dark-grey">
+          <span{% if agerpena.outlet_lang and agerpena.outlet_lang != "" %} lang="{{ agerpena.outlet_lang | escape }}"{% endif %}>{{ agerpena.outlet | escape }}</span>
+          · <time datetime="{{ agerpena.date }}" data-localized-date>{{ agerpena.date | date: "%Y/%m/%d" }}</time>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endfor %}
+  </main>
+  {% include orri-oina.html %}
+</body>
+</html>

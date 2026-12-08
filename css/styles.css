@@ -27,6 +27,10 @@ html {
   scroll-behavior: smooth;
 }
 
+html.hasiera {
+    background-color: #000;
+}
+
 @media (max-width:800px){
 	.hide-topbar-small{display:none!important}
 }
